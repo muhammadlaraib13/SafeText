@@ -105,16 +105,6 @@ st.markdown(
             color: #0f172a !important;
             font-weight: 600 !important;
         }
-
-        /* Clean white card with bright neon border */
-        .bright-card {
-            background-color: #ffffff;
-            border: 1.5px solid #a5f3fc;
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-top: 14px;
-            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.08);
-        }
     </style>
     """,
     unsafe_allow_html=True,
@@ -393,7 +383,6 @@ if st.button("🔍 Check Message", use_container_width=True):
         safe_pct, spam_pct = predict_probability(active_clf, X_input)
         signals = extract_signals(msg)
 
-        st.markdown('<div class="bright-card">', unsafe_allow_html=True)
         if pred_label == 1:
             st.error(
                 f"⚠️ **Warning ({selected_model}):** This message looks like **Scam / Spam** "
@@ -420,10 +409,10 @@ if st.button("🔍 Check Message", use_container_width=True):
                     if signals["keywords"]
                     else "- **Risk words found:** None"
                 )
-        st.markdown("</div>", unsafe_allow_html=True)
+
+st.divider()
 
 # Model Comparison (4 Models)
-st.markdown('<div class="bright-card">', unsafe_allow_html=True)
 st.markdown("### 📊 Model Comparison (4 Models)")
 st.write(
     f"Comparing 4 models on the dataset — **{best_model_name}** currently has the highest test accuracy."
@@ -433,4 +422,3 @@ with t_col:
     st.dataframe(comp_df, use_container_width=True, hide_index=True)
 with c_col:
     st.pyplot(draw_comparison_chart(comp_df), clear_figure=True)
-st.markdown("</div>", unsafe_allow_html=True)
